@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "disable_existing_loggers": "False",
+    "disable_existing_loggers": false,
     "formatters": {
         "simple": {
             "format": "%(asctime)s.%(msecs)03d %(levelname)s %(module)s: %(message)s"
@@ -22,21 +22,21 @@
             "handlers": [
                 "consoleHandler"
             ],
-            "propagate": "False"
+            "propagate": false
         },
         "tests.TestParser": {
             "level": "INFO",
             "handlers": [
                 "consoleHandler"
             ],
-            "propagate": "False"
+            "propagate": false
         },
         "pygmlparser.Parser": {
             "level":     "INFO",
             "handlers": [
                 "consoleHandler"
             ],
-            "propagate": "False"
+            "propagate": false
         }
     }
 }

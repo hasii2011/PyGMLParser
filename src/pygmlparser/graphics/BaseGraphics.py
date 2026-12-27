@@ -1,11 +1,16 @@
 
+"""
+Shared base dataclass for GML Tulip graphics attributes.
+"""
+
 from dataclasses import dataclass
 
 
 @dataclass
 class BaseGraphics:
     """
-    This class has the attributes shared between the `Node` and `Edge` classes
+    Shared graphics attributes inherited by :class:`pygmlparser.graphics.NodeGraphics.NodeGraphics` and
+    :class:`pygmlparser.graphics.EdgeGraphics.EdgeGraphics`.
     """
     type:  str   = ''
     """

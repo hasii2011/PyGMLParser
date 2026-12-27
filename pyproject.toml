@@ -34,11 +34,20 @@ deploy = [
     'twine==7.0.0',
 ]
 
+docs = [
+    'sphinx>=7.0.0',
+    'sphinx-rtd-theme>=2.0.0',
+    'sphinx-autoapi>=3.0.0',
+]
+
 [project.urls]
 Repository = 'https://github.com/hasii2011/PyGMLParser'
 
 [tool.setuptools.packages.find]
 where = ['src']
+
+[tool.setuptools.package-data]
+'pygmlparser' = ['py.typed']
 
 [tool.setuptools.dynamic]
 version = {attr = 'pygmlparser.__version__'}

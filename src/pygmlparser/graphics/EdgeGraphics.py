@@ -1,4 +1,8 @@
 
+"""
+Edge graphics dataclass for GML Tulip graphics blocks.
+"""
+
 from typing import Tuple
 
 from dataclasses import dataclass
@@ -9,14 +13,17 @@ from pygmlparser.graphics.BaseGraphics import BaseGraphics
 
 @dataclass
 class EdgeGraphics(BaseGraphics):
+    """
+    Styling and bend-point attributes for a GML :class:`pygmlparser.Edge.Edge`.
+    """
 
     arrow: str = ''
     """
     The type of arrow at the end of the line
     """
-    line:  Tuple[Point] = ()
+    line:  Tuple[Point, ...] = ()
     """
-    A list of `Points` that defines the `org.hasii.pygmlparser.Edge`.  This allows for drawing bends in the Edge.
+    Variable-length tuple (zero or more) of :class:`pygmlparser.graphics.Point.Point` instances defining bends along the edge.
     """
 
     def __str__(self) -> str:

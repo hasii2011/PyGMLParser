@@ -1,4 +1,7 @@
 
+"""
+Exception raised for GML syntax and validation errors.
+"""
 
 from pygmlparser.exceptions.GMLException import GMLException
 

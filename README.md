@@ -38,7 +38,9 @@ The specific updates are:
 
 
 ### The fast and the dirty
-```python3
+```python
+from typing import Tuple
+
 from pygmlparser.Parser import Parser
 from pygmlparser.Graph import Graph
 from pygmlparser.Edge import Edge
@@ -52,8 +54,11 @@ from pygmlparser.graphics.Point import Point
 
 # Instantiate a parser, load a file, and parse it!
 parser: Parser = Parser()
-parser.load_gml('/path/to/aGraph.gml')
+parser.loadGML('/path/to/aGraph.gml')
 parser.parse()
+
+# Retrieve the parsed graph
+graph: Graph = parser.graph
 
 # Retrieve the graph nodes 
 nodes: Graph.Nodes = graph.graphNodes  # a map of id -> Node objects
@@ -84,7 +89,7 @@ edgeGraphics: EdgeGraphics = edge.graphics
 nodeGraphics: NodeGraphics = node.graphics
 
 # Get the edge line drawing description
-line:  Tuple[Point] = edgeGraphics.line
+line: Tuple[Point, ...] = edgeGraphics.line
 
 ```
 

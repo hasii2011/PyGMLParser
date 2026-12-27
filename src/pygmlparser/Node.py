@@ -1,4 +1,8 @@
 
+"""
+Node representation for parsed GML graphs.
+"""
+
 from typing import cast
 
 from pygmlparser.exceptions.GMLParseException import GMLParseException
@@ -7,7 +11,10 @@ from pygmlparser.graphics.NodeGraphics import NodeGraphics
 
 class Node:
     """
-    Represents a GML node
+    Represents a node in a GML graph.
+
+    Nodes referenced by an edge without an explicit node block in the input
+    are created automatically with ``is_anon`` set to True.
     """
     def __init__(self):
 
@@ -29,7 +36,7 @@ class Node:
         """
         self.graphics: NodeGraphics = NodeGraphics()
         """
-        The Tulip <i>graphics</i> extension attributes
+        The Tulip graphics extension attributes
         """
 
     def validate(self, rawIdx: int):
@@ -39,8 +46,8 @@ class Node:
         Args:
             rawIdx: Index into the source input
 
-        Raises
-            `GMLParseException` if mandatory properties are not valid
+        Raises:
+            GMLParseException: If mandatory properties are not valid.
         """
 
         if not isinstance(self.id, int):

@@ -1,9 +1,13 @@
 
+"""
+GML file parser producing :class:`pygmlparser.Graph.Graph` instances.
+"""
+
 from typing import cast
 from typing import List
-from typing import NewType
 from typing import Tuple
-from typing import Union
+from typing import NewType
+from typing import TypeVar
 
 from logging import Logger
 from logging import getLogger
@@ -20,8 +24,29 @@ from pygmlparser.exceptions.GMLParseException import GMLParseException
 
 
 class Parser:
+    """
+    Parses Graph Modeling Language (GML) files into a :class:`pygmlparser.Graph.Graph`.
 
-    AttrObjectType = NewType('AttrObjectType', Union[Node, Edge, NodeGraphics, EdgeGraphics, Point])
+    Usage:
+        1. Instantiate Parser().
+        2. Call :meth:`loadGML` with the path to a .gml file.
+        3. Call :meth:`parse` to populate ``self.graph``.
+
+    Supports standard graph, node, and edge blocks as well as
+    Tulip graphics, Line, and point extensions.
+
+    Note:
+        Input is tokenized by splitting on whitespace, so unquoted or
+        space-containing tokens may not preserve original spacing.
+    """
+
+    AttrObjT = TypeVar('AttrObjT', Graph, Node, Edge, NodeGraphics, EdgeGraphics, Point)
+    """
+    Constrained generic type variable for objects passed to :meth:`_parseAttribute`.
+
+    Ensures the checker preserves the exact input type (Graph, Node,
+    Edge, NodeGraphics, EdgeGraphics, or Point) on return.
+    """
     LineType       = NewType('LineType', Tuple[Point, ...])
 
     GRAPH_TOKEN: str = 'graph'
@@ -54,14 +79,18 @@ class Parser:
         """
 
         self.graph: Graph = cast(Graph, None)
+        """
+        The parsed :class:`pygmlparser.Graph.Graph`, populated by :meth:`parse`.
+        """
 
     def loadGML(self, path: str):
         """
-        First method to call after instantiating a Graph object
+        Load a .gml file into memory and reset parser state.
+
+        Call this method first after instantiating :class:`Parser`.
 
         Args:
-            path: The fully qualified path to the .gml file
-
+            path: Path to the .gml file to load.
         """
         with open(path) as infile:
             # NOTE: the split will destroy any spaces in string attributes
@@ -72,9 +101,14 @@ class Parser:
 
     def parse(self):
         """
-        The second method to call after the parser loads the .gml file.  After this
-        method completes extract the graph from `org.hasii.pygmlparser.Graph`
+        Parse the previously loaded GML tokens into ``self.graph``.
 
+        Call this method after :meth:`loadGML`. Once complete, inspect
+        parser.graph for parsed nodes and edges.
+
+        Raises:
+            GMLParseException: If :meth:`loadGML` was not called or the input
+                is malformed.
         """
         if len(self._raw) == 0:
             raise GMLParseException('Mot loaded you must call load_gml before parse')
@@ -222,7 +256,7 @@ class Parser:
         self._increment()
         return lineList
 
-    def _parseAttribute(self, obj: AttrObjectType) -> AttrObjectType:
+    def _parseAttribute(self, obj: AttrObjT) -> AttrObjT:
         """
 
         Args:
@@ -237,18 +271,18 @@ class Parser:
             raise GMLParseException(f'[pos {self._i}] attribute name is not alphanumeric: {name}')
         self._increment()
 
-        val = self._currentToken()
+        val: str = self._currentToken()
         try:
             # try to parse val as int
-            val = int(val, 10)
+            intVal: int = int(val, 10)
             self._increment()
-            setattr(obj, name, val)
+            setattr(obj, name, intVal)
         except ValueError:
             # Try float
             try:
-                val = float(val)
+                floatVal: float = float(val)
                 self._increment()
-                setattr(obj, name, val)
+                setattr(obj, name, floatVal)
             except ValueError:
                 # otherwise try to parse val as string
                 if not val.startswith(f'{Parser.QUOTE_TOKEN}'):

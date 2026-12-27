@@ -1,4 +1,8 @@
 
+"""
+Node graphics dataclass for GML Tulip graphics blocks.
+"""
+
 from dataclasses import dataclass
 
 from pygmlparser.graphics.BaseGraphics import BaseGraphics
@@ -6,6 +10,12 @@ from pygmlparser.graphics.BaseGraphics import BaseGraphics
 
 @dataclass
 class NodeGraphics(BaseGraphics):
+    """
+    Geometry and styling attributes for a GML :class:`pygmlparser.Node.Node`.
+
+    Supports 2-D and 3-D coordinates, dimensions, and RGB fill/outline colors
+    as emitted by Tulip's GML exporter.
+    """
 
     x: int = 0
     """

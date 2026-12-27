@@ -1,2 +1,4 @@
 src/pygmlparser.egg-info/
 /pyenv-3.15.0/
+docs/build/
+docs/autoapi/

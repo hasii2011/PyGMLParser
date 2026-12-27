@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 
 clear
-rm -rf html
+rm -rf docs/build docs/autoapi
 
-pdoc3 --force --html --output-dir docs pygmlparser/
+sphinx-build -b html docs docs/build/html
+
+
+#
+# Then view them with this:
+# open docs/build/html/index.html
+#
+echo "view them with this:  'open docs/build/html/index.html'"
