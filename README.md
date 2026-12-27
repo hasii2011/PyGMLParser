@@ -13,7 +13,7 @@ It is a fork of: [icasdri/gml.py](https://github.com/icasdri/gml.py)
 ----------
 Get it from PyPi by doing:
 
-`pip3 install PyGMLParser`
+`pip install pygmlparser`
 
 
 The class documentation is [here](https://hasii2011.github.io/PyGMLParser/)
