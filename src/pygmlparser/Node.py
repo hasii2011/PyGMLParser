@@ -14,7 +14,7 @@ class Node:
     Represents a node in a GML graph.
 
     Nodes referenced by an edge without an explicit node block in the input
-    are created automatically with ``is_anon`` set to True.
+    are created automatically with ``isAnonymous`` set to True.
     """
     def __init__(self):
 
@@ -22,15 +22,15 @@ class Node:
         """
         The unique Node ID
         """
-        self.is_anon = False
+        self.isAnonymous = False
         """
         If `True` the node is anonymous
         """
-        self.forward_edges  = []
+        self.forwardEdges  = []
         """
         edges where this node is the source
         """
-        self.backward_edges = []
+        self.backwardEdges = []
         """
         edges where this node is the target
         """
@@ -54,7 +54,7 @@ class Node:
             raise GMLParseException(f'[pos {rawIdx}] node has non-int id: {self.id}')
 
     def __str__(self):
-        meStr: str = f'Node[id: {self.id} anonymous: {self.is_anon}] {self.graphics.__str__()}'
+        meStr: str = f'Node[id: {self.id} anonymous: {self.isAnonymous}] {self.graphics.__str__()}'
         return meStr
 
     def __repr__(self):

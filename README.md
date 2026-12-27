@@ -73,16 +73,16 @@ edge: Edge = graph.graphEdges[0]
 node.id      # the id of this node
 edge.source  # the source id of this edge
 
-node.is_anon  # whether or not this node actually appeared as a node block
+node.isAnonymous  # whether or not this node actually appeared as a node block
               # in the input GML (or if it was inferred, via edge source/targets)
               # _True_ if inferred, False if actually appeared
 
-node.forward_edges   # List of Edge instances whose source is this node
-node.backward_edges  # List of Edge instances whose target is this node
+node.forwardEdges   # List of Edge instances whose source is this node
+node.backwardEdges  # List of Edge instances whose target is this node
 
 # Special attributes on Edges
-edge.source_node  # Node object corresponding to edge.source (which is an id)
-edge.target_node  # Node object corresponding to edge.target (which is an id)
+edge.sourceNode  # Node object corresponding to edge.source (which is an id)
+edge.targetNode  # Node object corresponding to edge.target (which is an id)
 
 # Get the Tulip extensions
 edgeGraphics: EdgeGraphics = edge.graphics

@@ -14,7 +14,7 @@ class Edge:
     """
     Represents a directed edge connecting two nodes in a GML graph.
 
-    After parsing, ``source_node`` and ``target_node`` reference the
+    After parsing, ``sourceNode`` and ``targetNode`` reference the
     corresponding :class:`pygmlparser.Node.Node` objects.
     """
     def __init__(self):
@@ -36,11 +36,11 @@ class Edge:
         """
         Optional label for this edge
         """
-        self.source_node = None
+        self.sourceNode = None
         """
         The actual source node
         """
-        self.target_node = None
+        self.targetNode = None
         """
         The actual target node
         """

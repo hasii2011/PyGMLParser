@@ -111,7 +111,7 @@ class Parser:
                 is malformed.
         """
         if len(self._raw) == 0:
-            raise GMLParseException('Mot loaded you must call load_gml before parse')
+            raise GMLParseException('Not loaded you must call loadGML before parse')
 
         self._parseGraph()
 
@@ -180,15 +180,15 @@ class Parser:
         for nid in (edge.source, edge.target):
             if nid not in self.graph.graphNodes:
                 node: Node = Node()
-                node.is_anon = True
+                node.isAnonymous = True
                 node.id = nid
                 self.graph.graphNodes[nid] = node
 
-        edge.source_node = self.graph.graphNodes[edge.source]
-        edge.target_node = self.graph.graphNodes[edge.target]
+        edge.sourceNode = self.graph.graphNodes[edge.source]
+        edge.targetNode = self.graph.graphNodes[edge.target]
 
-        edge.source_node.forward_edges.append(edge)
-        edge.target_node.backward_edges.append(edge)
+        edge.sourceNode.forwardEdges.append(edge)
+        edge.targetNode.backwardEdges.append(edge)
 
         self.logger.info(f'Parsed Edge: {edge}')
         self.graph.graphEdges.append(edge)
@@ -288,15 +288,15 @@ class Parser:
                 if not val.startswith(f'{Parser.QUOTE_TOKEN}'):
                     raise GMLParseException(f'[pos {self._i}] attribute name is not alphanumeric: {name}')
 
-                val_l = []
+                valList = []
                 while not self._currentToken().endswith(f'{Parser.QUOTE_TOKEN}'):
-                    val_l.append(self._currentToken())
+                    valList.append(self._currentToken())
                     self._increment()
-                val_l.append(self._currentToken())  # capture closing one
+                valList.append(self._currentToken())  # capture closing one
 
                 self._increment()
 
-                val = ' '.join(val_l)  # unify
+                val = ' '.join(valList)  # unify
                 val = val.strip(f'{Parser.QUOTE_TOKEN}')
                 setattr(obj, name, val)
 
