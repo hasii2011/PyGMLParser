@@ -1,6 +1,10 @@
 
-[![Build Status](https://travis-ci.com/hasii2011/PyGMLParser.svg?branch=master)](https://travis-ci.com/hasii2011/PyGMLParser)
+[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/hasii2011/PyGMLParser/graphs/commit-activity)
+[![CI](https://github.com/hasii2011/PyGMLParser/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/hasii2011/PyGMLParser/actions/workflows/ci.yml)
 [![PyPI version](https://badge.fury.io/py/pygmlparser.svg)](https://badge.fury.io/py/pygmlparser)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+[![Made with Python](https://img.shields.io/badge/Made%20with-Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![GitHub Copilot: No](https://img.shields.io/badge/GitHub_Copilot-No-red?logo=github&style=flat-square)](https://github.com/hasii2011/code-ally-basic/wiki/GitHub-Copilot)
 
 `PyGMLParser` is a [Graph Modeling Language (GML)](https://en.wikipedia.org/wiki/Graph_Modelling_Language) standalone parser for Python 3.
 
@@ -11,8 +15,6 @@ Get it from PyPi by doing:
 
 `pip3 install PyGMLParser`
 
-
-Uses [Travis CI](https://travis-ci.org/github/hasii2011/PyGMLParser) for continuous  integration.  
 
 The class documentation is [here](https://hasii2011.github.io/PyGMLParser/)
 
@@ -37,13 +39,13 @@ The specific updates are:
 
 ### The fast and the dirty
 ```python3
-from org.hasii.pygmlparser.Parser import Parser
-from org.hasii.pygmlparser.Graph import Graph
-from org.hasii.pygmlparser.Edge import Edge
-from org.hasii.pygmlparser.Node import Node
-from org.hasii.pygmlparser.graphics.NodeGraphics import NodeGraphics
-from org.hasii.pygmlparser.graphics.EdgeGraphics import EdgeGraphics
-from org.hasii.pygmlparser.graphics.Point import Point
+from pygmlparser.Parser import Parser
+from pygmlparser.Graph import Graph
+from pygmlparser.Edge import Edge
+from pygmlparser.Node import Node
+from pygmlparser.graphics.NodeGraphics import NodeGraphics
+from pygmlparser.graphics.EdgeGraphics import EdgeGraphics
+from pygmlparser.graphics.Point import Point
 
 
 

@@ -1,0 +1,48 @@
+[build-system]
+requires = ['setuptools', 'wheel']
+build-backend = "setuptools.build_meta"
+
+[project]
+name = 'pygmlparser'
+dynamic = ["version"]
+description = 'Graph Modeling Language (GML) standalone parser for Python 3.'
+readme = "README.md"
+authors = [{name = 'Humberto A. Sanchez II', email = 'Humberto.A.Sanchez.II@gmail.com'}]
+maintainers = [{name = 'Humberto A. Sanchez II', email = 'Humberto.A.Sanchez.II@gmail.com'}]
+keywords = ['gml', 'parser', 'graph', 'python']
+license = 'AGPL-3.0-or-later'
+license-files = ['LICENSE']
+
+classifiers = [
+    "Programming Language :: Python",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS :: MacOS X",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = []
+
+[project.optional-dependencies]
+test = [
+    'pytest==9.0.3',
+]
+
+deploy = [
+    'build==0.8.0',
+    'wheel~=0.37.1',
+    'setuptools==84.1.0',
+    'twine==4.0.0',
+]
+
+[project.urls]
+Repository = 'https://github.com/hasii2011/PyGMLParser'
+
+[tool.setuptools.packages.find]
+where = ['src']
+
+[tool.setuptools.dynamic]
+version = {attr = 'pygmlparser.__version__'}
+
+[tool.pytest.ini_options]
+python_files = ["Test*.py"]
+python_functions = ["test*"]

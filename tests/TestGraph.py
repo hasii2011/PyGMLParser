@@ -5,12 +5,11 @@ from logging import getLogger
 from pytest import fixture
 from pytest import raises
 
-from pygmlparser.exceptions.GMLParseException import GMLParseException
 from tests.TestBase import TestBase
 
 from pygmlparser.Node import Node
-
 from pygmlparser.Graph import Graph
+from pygmlparser.exceptions.GMLParseException import GMLParseException
 
 
 FAIL_NODE_ID: int = 1
