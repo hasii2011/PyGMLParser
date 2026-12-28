@@ -21,10 +21,10 @@ from pygmlparser.Graph import Graph
 EXPECTED_NODE_COUNT: int = 5
 EXPECTED_EDGE_COUNT: int = 4
 
-EXPECTED_EDGE_0_SOURCE_ID: int = 0
-EXPECTED_EDGE_0_TARGET_ID: int = 1
+EXPECTED_EDGE_0_SOURCE_ID: str = '0'
+EXPECTED_EDGE_0_TARGET_ID: str = '1'
 
-NODE_2_ID: int = 2
+NODE_2_ID: str = '2'
 
 EXPECTED_NODE_2_X: int = -150
 EXPECTED_NODE_2_Y: int = -527

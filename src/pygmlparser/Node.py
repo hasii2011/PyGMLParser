@@ -3,41 +3,45 @@
 Node representation for parsed GML graphs.
 """
 
-from typing import cast
+from typing import Any
+from typing import List
+
+from dataclasses import field
+from dataclasses import dataclass
 
 from pygmlparser.exceptions.GMLParseException import GMLParseException
 from pygmlparser.graphics.NodeGraphics import NodeGraphics
 
 
+@dataclass
 class Node:
     """
     Represents a node in a GML graph.
 
-    Nodes referenced by an edge without an explicit node block in the input
-    are created automatically with ``isAnonymous`` set to True.
+    Nodes referenced by an edge without an explicit ``node`` block in the input
+    are created automatically with ``isAnonymous`` set to ``True``.
     """
-    def __init__(self):
 
-        self.id: int = cast(int, None)
-        """
-        The unique Node ID
-        """
-        self.isAnonymous = False
-        """
-        If `True` the node is anonymous
-        """
-        self.forwardEdges  = []
-        """
-        edges where this node is the source
-        """
-        self.backwardEdges = []
-        """
-        edges where this node is the target
-        """
-        self.graphics: NodeGraphics = NodeGraphics()
-        """
-        The Tulip graphics extension attributes
-        """
+    id: str
+    """
+    The unique Node ID
+    """
+    isAnonymous: bool = False
+    """
+    If `True` the node is anonymous
+    """
+    forwardEdges: List[Any] = field(default_factory=list, repr=False, compare=False)
+    """
+    edges where this node is the source
+    """
+    backwardEdges: List[Any] = field(default_factory=list, repr=False, compare=False)
+    """
+    edges where this node is the target
+    """
+    graphics: NodeGraphics = field(default_factory=NodeGraphics)
+    """
+    The Tulip ``graphics`` extension attributes
+    """
 
     def validate(self, rawIdx: int):
         """
@@ -50,8 +54,8 @@ class Node:
             GMLParseException: If mandatory properties are not valid.
         """
 
-        if not isinstance(self.id, int):
-            raise GMLParseException(f'[pos {rawIdx}] node has non-int id: {self.id}')
+        if not isinstance(self.id, str) or len(self.id) == 0:
+            raise GMLParseException(f'[pos {rawIdx}] node has invalid id: {self.id}')
 
     def __str__(self):
         meStr: str = f'Node[id: {self.id} anonymous: {self.isAnonymous}] {self.graphics.__str__()}'

@@ -2,6 +2,8 @@
 from logging import Logger
 from logging import getLogger
 
+from human_id import generate_id
+
 from pytest import fixture
 from pytest import raises
 
@@ -10,9 +12,6 @@ from tests.TestBase import TestBase
 from pygmlparser.Node import Node
 from pygmlparser.Graph import Graph
 from pygmlparser.exceptions.GMLParseException import GMLParseException
-
-
-FAIL_NODE_ID: int = 1
 
 
 @fixture(name='moduleLogger')
@@ -30,13 +29,13 @@ def setUpGraph():
 
 
 def testBasicValidate(graph):
-    graph.validate(rawIdx=22, nodeId=0)
+    graph.validate(rawIdx=22, nodeId=generate_id())
 
 
 def testNodeAlreadyExists(graph):
 
-    failNode: Node = Node()
-    failNode.id = FAIL_NODE_ID
-    graph.graphNodes[FAIL_NODE_ID] = failNode
+    failNodeId: str = generate_id()
+    failNode: Node = Node(id=failNodeId)
+    graph.graphNodes[failNodeId] = failNode
     with raises(expected_exception=GMLParseException):
-        graph.validate(rawIdx=22, nodeId=FAIL_NODE_ID)
+        graph.validate(rawIdx=22, nodeId=failNodeId)

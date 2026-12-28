@@ -23,6 +23,25 @@ from pygmlparser.graphics.NodeGraphics import NodeGraphics
 from pygmlparser.exceptions.GMLParseException import GMLParseException
 
 
+GRAPH_TOKEN: str = 'graph'
+
+ID_TOKEN:   str = 'id'
+NODE_TOKEN: str = 'node'
+EDGE_TOKEN: str = 'edge'
+
+SOURCE_ID_TOKEN: str = 'source'
+TARGET_ID_TOKEN: str = 'target'
+
+GRAPHICS_TOKEN: str = 'graphics'
+START_TOKEN:    str = '['
+END_TOKEN:      str = ']'
+
+QUOTE_TOKEN: str = '"'
+
+LINE_DEFINITION_TOKEN:  str = 'Line'
+POINT_DEFINITION_TOKEN: str = 'point'
+
+
 class Parser:
     """
     Parses Graph Modeling Language (GML) files into a :class:`pygmlparser.Graph.Graph`.
@@ -48,24 +67,6 @@ class Parser:
     Edge, NodeGraphics, EdgeGraphics, or Point) on return.
     """
     LineType       = NewType('LineType', Tuple[Point, ...])
-
-    GRAPH_TOKEN: str = 'graph'
-
-    ID_TOKEN:   str = 'id'
-    NODE_TOKEN: str = 'node'
-    EDGE_TOKEN: str = 'edge'
-
-    SOURCE_ID_TOKEN: str = 'source'
-    TARGET_ID_TOKEN: str = 'target'
-
-    GRAPHICS_TOKEN: str = 'graphics'
-    START_TOKEN:    str = '['
-    END_TOKEN:      str = ']'
-
-    QUOTE_TOKEN: str = '"'
-
-    LINE_DEFINITION_TOKEN:  str = 'Line'
-    POINT_DEFINITION_TOKEN: str = 'point'
 
     def __init__(self):
         self.logger: Logger    = getLogger(__name__)
@@ -125,28 +126,28 @@ class Parser:
         self._i += 1
 
     def _parseGraph(self):
-        self._parseOpenWithKeyword(Parser.GRAPH_TOKEN)
+        self._parseOpenWithKeyword(GRAPH_TOKEN)
 
-        while self._currentToken() != Parser.END_TOKEN:
+        while self._currentToken() != END_TOKEN:
             currentToken = self._currentToken()
             self.logger.debug(f'currentToken: {currentToken}')
-            if currentToken == Parser.NODE_TOKEN:
+            if currentToken == NODE_TOKEN:
                 self._parseNode()
-            elif currentToken == Parser.EDGE_TOKEN:
+            elif currentToken == EDGE_TOKEN:
                 self._parseEdge()
             else:
                 self._parseAttribute(self.graph)
         self._increment()
 
     def _parseNode(self):
-        self._parseOpenWithKeyword(Parser.NODE_TOKEN)
+        self._parseOpenWithKeyword(NODE_TOKEN)
 
-        node = Node()
+        node: Node = Node(id='')
 
-        while self._currentToken() != Parser.END_TOKEN:
+        while self._currentToken() != END_TOKEN:
             try:
                 current: str = self._currentToken()
-                if current == Parser.GRAPHICS_TOKEN:
+                if current == GRAPHICS_TOKEN:
                     self._parseNodeGraphics(node)
                 else:
                     self._parseAttribute(node)
@@ -164,13 +165,13 @@ class Parser:
         self.graph.graphNodes[nid] = node
 
     def _parseEdge(self):
-        self._parseOpenWithKeyword(Parser.EDGE_TOKEN)
+        self._parseOpenWithKeyword(EDGE_TOKEN)
 
-        edge: Edge = Edge()
+        edge: Edge = Edge(id='')
 
-        while self._currentToken() != Parser.END_TOKEN:
+        while self._currentToken() != END_TOKEN:
             current: str = self._currentToken()
-            if current == Parser.GRAPHICS_TOKEN:
+            if current == GRAPHICS_TOKEN:
                 self._parseEdgeGraphics(edge)
             else:
                 self._parseAttribute(edge)
@@ -179,9 +180,7 @@ class Parser:
 
         for nid in (edge.source, edge.target):
             if nid not in self.graph.graphNodes:
-                node: Node = Node()
-                node.isAnonymous = True
-                node.id = nid
+                node: Node = Node(id=nid, isAnonymous=True)
                 self.graph.graphNodes[nid] = node
 
         edge.sourceNode = self.graph.graphNodes[edge.source]
@@ -195,10 +194,10 @@ class Parser:
 
     def _parseNodeGraphics(self, node: Node):
 
-        self._parseOpenWithKeyword(Parser.GRAPHICS_TOKEN)
+        self._parseOpenWithKeyword(GRAPHICS_TOKEN)
         graphics: NodeGraphics = NodeGraphics()
 
-        while self._currentToken() != Parser.END_TOKEN:
+        while self._currentToken() != END_TOKEN:
             self._parseAttribute(graphics)
 
         self._increment()
@@ -207,12 +206,12 @@ class Parser:
 
     def _parseEdgeGraphics(self, edge: Edge) -> Edge:
 
-        self._parseOpenWithKeyword(Parser.GRAPHICS_TOKEN)
+        self._parseOpenWithKeyword(GRAPHICS_TOKEN)
         graphics: EdgeGraphics = EdgeGraphics()
-        while self._currentToken() != Parser.END_TOKEN:
+        while self._currentToken() != END_TOKEN:
 
             current: str = self._currentToken()
-            if current == Parser.LINE_DEFINITION_TOKEN:
+            if current == LINE_DEFINITION_TOKEN:
                 graphics = self._parseLineDefinition(graphics)
             else:
                 graphics = self._parseAttribute(graphics)
@@ -224,13 +223,13 @@ class Parser:
 
     def _parseLineDefinition(self, graphics: EdgeGraphics) -> EdgeGraphics:
 
-        self._parseOpenWithKeyword(Parser.LINE_DEFINITION_TOKEN)
+        self._parseOpenWithKeyword(LINE_DEFINITION_TOKEN)
 
         #
         # We'll use a List because of the vagaries of Python data classes
         #
         lineList: List[Point] = []
-        while self._currentToken() != Parser.END_TOKEN:
+        while self._currentToken() != END_TOKEN:
             current: str = self._currentToken()
             self.logger.debug(f'current: {current}')
 
@@ -244,10 +243,10 @@ class Parser:
 
     def _parsePointDefinition(self, lineList: List[Point]) -> List[Point]:
 
-        self._parseOpenWithKeyword(Parser.POINT_DEFINITION_TOKEN)
+        self._parseOpenWithKeyword(POINT_DEFINITION_TOKEN)
 
         point: Point = Point()
-        while self._currentToken() != Parser.END_TOKEN:
+        while self._currentToken() != END_TOKEN:
             self.logger.debug(f'point current: {self._currentToken()}')
             point = self._parseAttribute(point)
 
@@ -276,7 +275,10 @@ class Parser:
             # try to parse val as int
             intVal: int = int(val, 10)
             self._increment()
-            setattr(obj, name, intVal)
+            if name in (ID_TOKEN, SOURCE_ID_TOKEN, TARGET_ID_TOKEN):
+                setattr(obj, name, str(intVal))
+            else:
+                setattr(obj, name, intVal)
         except ValueError:
             # Try float
             try:
@@ -285,11 +287,11 @@ class Parser:
                 setattr(obj, name, floatVal)
             except ValueError:
                 # otherwise try to parse val as string
-                if not val.startswith(f'{Parser.QUOTE_TOKEN}'):
+                if not val.startswith(f'{QUOTE_TOKEN}'):
                     raise GMLParseException(f'[pos {self._i}] attribute name is not alphanumeric: {name}')
 
                 valList = []
-                while not self._currentToken().endswith(f'{Parser.QUOTE_TOKEN}'):
+                while not self._currentToken().endswith(f'{QUOTE_TOKEN}'):
                     valList.append(self._currentToken())
                     self._increment()
                 valList.append(self._currentToken())  # capture closing one
@@ -297,7 +299,7 @@ class Parser:
                 self._increment()
 
                 val = ' '.join(valList)  # unify
-                val = val.strip(f'{Parser.QUOTE_TOKEN}')
+                val = val.strip(f'{QUOTE_TOKEN}')
                 setattr(obj, name, val)
 
         return obj
@@ -307,6 +309,6 @@ class Parser:
             raise GMLParseException(f'[pos {self._i}] expected `{kw}` keyword, found: {self._currentToken()}')
         self._increment()
 
-        if self._currentToken() != Parser.START_TOKEN:
+        if self._currentToken() != START_TOKEN:
             raise GMLParseException(f'[pos {self._i}] expected opening `[`, found: {self._currentToken()}')
         self._increment()

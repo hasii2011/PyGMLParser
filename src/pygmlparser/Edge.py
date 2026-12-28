@@ -3,13 +3,17 @@
 Directed edge representation for parsed GML graphs.
 """
 
-from typing import cast
 from typing import Optional
 
+from dataclasses import field
+from dataclasses import dataclass
+
+from pygmlparser.Node import Node
 from pygmlparser.exceptions.GMLParseException import GMLParseException
 from pygmlparser.graphics.EdgeGraphics import EdgeGraphics
 
 
+@dataclass
 class Edge:
     """
     Represents a directed edge connecting two nodes in a GML graph.
@@ -17,37 +21,35 @@ class Edge:
     After parsing, ``sourceNode`` and ``targetNode`` reference the
     corresponding :class:`pygmlparser.Node.Node` objects.
     """
-    def __init__(self):
 
-        self.id:     int = cast(int, None)
-        """
-        The unique edge id
-        """
-        self.source: Optional[int] = None
-        """
-        The source node id for this edge
-        """
-        self.target: Optional[int] = None
-        """
-        The target node id for this edge
-        """
-
-        self.label: int = cast(int, None)
-        """
-        Optional label for this edge
-        """
-        self.sourceNode = None
-        """
-        The actual source node
-        """
-        self.targetNode = None
-        """
-        The actual target node
-        """
-        self.graphics: EdgeGraphics = cast(EdgeGraphics, None)
-        """
-        The Tulip graphics extension attributes
-        """
+    id: str
+    """
+    The unique edge id
+    """
+    source: Optional[str] = None
+    """
+    The source node id for this edge
+    """
+    target: Optional[str] = None
+    """
+    The target node id for this edge
+    """
+    label: Optional[str] = None
+    """
+    Optional label for this edge
+    """
+    sourceNode: Optional[Node] = field(default=None, repr=False, compare=False)
+    """
+    The actual source node
+    """
+    targetNode: Optional[Node] = field(default=None, repr=False, compare=False)
+    """
+    The actual target node
+    """
+    graphics: Optional[EdgeGraphics] = None
+    """
+    The Tulip ``graphics`` extension attributes
+    """
 
     def validate(self, rawIdx: int):
         """
@@ -64,10 +66,10 @@ class Edge:
         if self.target is None:
             raise GMLParseException(f'[pos {rawIdx}] edge has no target')
 
-        if not isinstance(self.source, int):
-            raise GMLParseException(f'[pos {rawIdx}] edge has non-int source: {self.source}')
-        if not isinstance(self.target, int):
-            raise GMLParseException(f'[pos {rawIdx}] edge has non-int target: {self.target}')
+        if not isinstance(self.source, str) or len(self.source) == 0:
+            raise GMLParseException(f'[pos {rawIdx}] edge has invalid source: {self.source}')
+        if not isinstance(self.target, str) or len(self.target) == 0:
+            raise GMLParseException(f'[pos {rawIdx}] edge has invalid target: {self.target}')
 
     def __str__(self):
         meStr: str = f'Edge[id: {self.id} label: {self.label} source: {self.source} target: {self.target}] {self.graphics.__str__()}'

@@ -2,6 +2,8 @@
 from logging import Logger
 from logging import getLogger
 
+from human_id import generate_id
+
 from pytest import fixture
 from pytest import raises
 
@@ -22,18 +24,19 @@ def setUpClass():
 @fixture(name='node')
 def setUp():
 
-    node: Node   = Node()
+    node: Node = Node(id=generate_id())
     return node
 
 
-def testOnlyInitialized(node):
+def testEmptyId(node):
+    node.id = ''
     with raises(expected_exception=GMLParseException):
         node.validate(22)
 
 
 def testBadId(node):
 
-    node.id = 'bogus'
+    node.id = 27
     with raises(expected_exception=GMLParseException):
         node.validate(22)
 
@@ -41,7 +44,7 @@ def testBadId(node):
 def testGoodId(node):
 
     try:
-        node.id = 27
+        node.id = generate_id()
         node.validate(22)
     except GMLParseException as e:
         assert False, f'Should not get an exception: {e}'

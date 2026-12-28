@@ -2,6 +2,8 @@
 from logging import Logger
 from logging import getLogger
 
+from human_id import generate_id
+
 from pytest import fixture
 from pytest import raises
 
@@ -22,7 +24,7 @@ def setUpModule():
 @fixture(name='edge')
 def setUp():
 
-    edge: Edge = Edge()
+    edge: Edge = Edge(id=generate_id())
 
     return edge
 
@@ -30,8 +32,9 @@ def setUp():
 def testPerfection(edge):
 
     try:
-        edge.source = 1
-        edge.target = 2
+        edge.source = generate_id()
+        edge.target = generate_id()
+        edge.validate(22)
     except GMLParseException as e:
         assert False, f'Should not get an exception: {e}'
 
@@ -42,19 +45,20 @@ def testNoSource(edge):
 
 
 def testNoTarget(edge):
-    edge.source = 1
+    edge.source = generate_id()
     with raises(expected_exception=GMLParseException):
         edge.validate(22)
 
 
-def testNonIntSource(edge):
+def testEmptySource(edge):
     edge.source = ''
+    edge.target = generate_id()
     with raises(expected_exception=GMLParseException):
         edge.validate(22)
 
 
-def testNonIntTarget(edge):
-    edge.source = 1
+def testEmptyTarget(edge):
+    edge.source = generate_id()
     edge.target = ''
     with raises(expected_exception=GMLParseException):
         edge.validate(22)

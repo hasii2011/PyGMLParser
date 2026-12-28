@@ -25,6 +25,7 @@ dependencies = []
 [project.optional-dependencies]
 test = [
     'pytest==9.2.0',
+    'human-id==0.2.0',
 ]
 
 deploy = [
