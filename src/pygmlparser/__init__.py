@@ -3,7 +3,7 @@
 Standalone Graph Modeling Language (GML) parser for Python 3.
 
 Provides a lightweight parser and data model for GML graph files, including
-support for Tulip graphics extensions (``graphics``, ``Line``, and ``point``).
+optional graphics extensions (``graphics``, ``Line``, and ``point``) for storing graphical layout information.
 
 Primary classes:
     - :class:`pygmlparser.Parser.Parser`: Loads and parses ``.gml`` files.

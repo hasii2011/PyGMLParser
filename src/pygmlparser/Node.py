@@ -3,18 +3,22 @@
 Node representation for parsed GML graphs.
 """
 
-from typing import Any
 from typing import List
+from typing import TYPE_CHECKING
 
 from dataclasses import field
 from dataclasses import dataclass
 
+from pygmlparser.BaseElement import BaseElement
 from pygmlparser.exceptions.GMLParseException import GMLParseException
 from pygmlparser.graphics.NodeGraphics import NodeGraphics
 
+if TYPE_CHECKING:
+    from pygmlparser.Edge import Edge
+
 
 @dataclass
-class Node:
+class Node(BaseElement):
     """
     Represents a node in a GML graph.
 
@@ -22,25 +26,21 @@ class Node:
     are created automatically with ``isAnonymous`` set to ``True``.
     """
 
-    id: str
-    """
-    The unique Node ID
-    """
     isAnonymous: bool = False
     """
     If `True` the node is anonymous
     """
-    forwardEdges: List[Any] = field(default_factory=list, repr=False, compare=False)
+    forwardEdges: List['Edge'] = field(default_factory=list, repr=False, compare=False)
     """
     edges where this node is the source
     """
-    backwardEdges: List[Any] = field(default_factory=list, repr=False, compare=False)
+    backwardEdges: List['Edge'] = field(default_factory=list, repr=False, compare=False)
     """
     edges where this node is the target
     """
     graphics: NodeGraphics = field(default_factory=NodeGraphics)
     """
-    The Tulip ``graphics`` extension attributes
+    Graphics extension attributes for storing graphical layout information
     """
 
     def validate(self, rawIdx: int):

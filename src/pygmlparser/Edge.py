@@ -9,12 +9,13 @@ from dataclasses import field
 from dataclasses import dataclass
 
 from pygmlparser.Node import Node
+from pygmlparser.BaseElement import BaseElement
 from pygmlparser.exceptions.GMLParseException import GMLParseException
 from pygmlparser.graphics.EdgeGraphics import EdgeGraphics
 
 
 @dataclass
-class Edge:
+class Edge(BaseElement):
     """
     Represents a directed edge connecting two nodes in a GML graph.
 
@@ -22,10 +23,6 @@ class Edge:
     corresponding :class:`pygmlparser.Node.Node` objects.
     """
 
-    id: str
-    """
-    The unique edge id
-    """
     source: Optional[str] = None
     """
     The source node id for this edge
@@ -34,9 +31,9 @@ class Edge:
     """
     The target node id for this edge
     """
-    label: Optional[str] = None
+    label: str = ''
     """
-    Optional label for this edge
+    Label for this edge
     """
     sourceNode: Optional[Node] = field(default=None, repr=False, compare=False)
     """
@@ -48,7 +45,7 @@ class Edge:
     """
     graphics: Optional[EdgeGraphics] = None
     """
-    The Tulip ``graphics`` extension attributes
+    Optional ``graphics`` extension attributes for storing graphical layout information
     """
 
     def validate(self, rawIdx: int):

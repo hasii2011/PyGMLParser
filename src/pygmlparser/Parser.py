@@ -52,7 +52,7 @@ class Parser:
         3. Call :meth:`parse` to populate ``self.graph``.
 
     Supports standard graph, node, and edge blocks as well as
-    Tulip graphics, Line, and point extensions.
+    optional graphics, Line, and point extensions for storing graphical layout information.
 
     Note:
         Input is tokenized by splitting on whitespace, so unquoted or

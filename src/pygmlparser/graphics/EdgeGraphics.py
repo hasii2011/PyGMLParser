@@ -1,6 +1,6 @@
 
 """
-Edge graphics dataclass for GML Tulip graphics blocks.
+Edge graphics dataclass for optional GML graphics blocks.
 """
 
 from typing import Tuple

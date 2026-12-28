@@ -2,7 +2,7 @@ Welcome to PyGMLParser Documentation
 ======================================
 
 ``pygmlparser`` is a standalone Graph Modeling Language (GML) parser for Python,
-including support for Tulip graphics extensions (``graphics``, ``Line``, and ``point``).
+including optional graphics extensions (``graphics``, ``Line``, and ``point``) for storing graphical layout information.
 
 Installation
 ------------

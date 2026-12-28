@@ -26,8 +26,7 @@ The specific updates are:
 * Use f-strings
 * Separate files for each class
 * Use packages instead of single file
-* Updated GML format from Tulip .gml files to include the following keywords keyword used by the 
-[Python Tulip](https://tulip.labri.fr/Documentation/current/tulip-python/html) gml exporter ('GML Export')
+* Extended GML format to support optional keywords for storing graphical layout information:
     * `graphics`
     * `Line`
     * `point`
@@ -84,7 +83,7 @@ node.backwardEdges  # List of Edge instances whose target is this node
 edge.sourceNode  # Node object corresponding to edge.source (which is an id)
 edge.targetNode  # Node object corresponding to edge.target (which is an id)
 
-# Get the Tulip extensions
+# Get the optional graphics extension attributes
 edgeGraphics: EdgeGraphics = edge.graphics
 nodeGraphics: NodeGraphics = node.graphics
 

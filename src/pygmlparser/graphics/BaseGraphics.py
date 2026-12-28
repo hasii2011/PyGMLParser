@@ -1,6 +1,6 @@
 
 """
-Shared base dataclass for GML Tulip graphics attributes.
+Shared base dataclass for optional GML graphics attributes.
 """
 
 from dataclasses import dataclass

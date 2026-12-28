@@ -9,7 +9,7 @@ from dataclasses import dataclass
 @dataclass
 class Point:
     """
-    Represents a 2-D or 3-D coordinate point in a Tulip GML Line definition.
+    Represents a 2-D or 3-D coordinate point in a GML Line definition.
     """
     x: int = 0
     """
